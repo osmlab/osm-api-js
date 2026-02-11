@@ -19,6 +19,12 @@ export type OsmBaseFeature = {
   visible?: false;
 };
 
+export interface RelationMember {
+  type: OsmFeatureType;
+  ref: number;
+  role: string;
+}
+
 export type OsmNode = OsmBaseFeature & {
   type: "node";
   lat: number;
@@ -32,7 +38,7 @@ export type OsmWay = OsmBaseFeature & {
 
 export type OsmRelation = OsmBaseFeature & {
   type: "relation";
-  members: { type: OsmFeatureType; ref: number; role: string }[];
+  members: RelationMember[];
 };
 
 export type OsmFeature = OsmNode | OsmWay | OsmRelation;
