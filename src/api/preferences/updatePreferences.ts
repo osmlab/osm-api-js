@@ -6,7 +6,7 @@ export async function updatePreferences(
   options?: FetchOptions
 ): Promise<void> {
   await osmFetch<"">(
-    `/0.6/user/preferences/${key}.json`,
+    `/0.6/user/preferences/${encodeURIComponent(key)}.json`,
     {},
     { ...options, method: "PUT", body: value }
   );

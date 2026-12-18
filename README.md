@@ -126,6 +126,7 @@ All methods return promises. Examples requests and responses are available for a
   - 🔑 [`unsubscribeFromNote()`](./examples/unsubscribeFromNote.md)
 - Preferences
   - 🔑 [`getPreferences()`](./examples/getPreferences.md)
+  - 🔑 [`getPreference()`](./examples/getPreference.md)
   - 🔑 [`updatePreferences()`](./examples/updatePreferences.md)
   - 🔑 [`deletePreferences()`](./examples/deletePreferences.md)
 - Misc
