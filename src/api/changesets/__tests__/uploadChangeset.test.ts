@@ -255,6 +255,14 @@ describe("uploadChangeset", () => {
     );
   });
 
+  it("skips the empty upload when the last chunk is full", async () => {
+    await uploadChangeset({}, { create: huge.create, modify: [], delete: [] });
+
+    expect(
+      db.onUpload.mock.calls.map(([chunk]) => chunk.create.length)
+    ).toStrictEqual([6, 6]);
+  });
+
   it("splits changesets into chunks and uploads them in a schematically valid order", async () => {
     const output = await uploadChangeset({ created_by: "me" }, huge);
 

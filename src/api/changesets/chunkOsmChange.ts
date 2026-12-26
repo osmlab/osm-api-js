@@ -65,7 +65,8 @@ export function chunkOsmChange(
     }
   }
 
-  const chunks: OsmChange[] = [EMPTY_CHANGESET()];
+  let head = EMPTY_CHANGESET();
+  const chunks = [head];
 
   function getNext() {
     for (const group of UPLOAD_ORDER) {
@@ -78,17 +79,15 @@ export function chunkOsmChange(
 
   let next: ReturnType<typeof getNext>;
   while ((next = getNext())) {
-    const head = chunks[0];
+    if (getOsmChangeSize(head) >= max) {
+      head = EMPTY_CHANGESET();
+      chunks.push(head);
+    }
 
     head[next.action].push(next.feature);
-
-    // if the changeset is now too big, create a new chunk
-    if (getOsmChangeSize(head) >= max) {
-      chunks.unshift(EMPTY_CHANGESET());
-    }
   }
 
-  return chunks.reverse();
+  return chunks;
 }
 
 chunkOsmChange.DEFAULT_LIMIT = 10_000;
