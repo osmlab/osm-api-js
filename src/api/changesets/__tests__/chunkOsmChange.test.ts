@@ -94,6 +94,26 @@ describe("chunkOsmChange", () => {
     ]);
   });
 
+  it("skips the empty upload when the last chunk is full", () => {
+    const input: OsmChange = {
+      create: createMockFeatures("node", 12, "create"),
+      modify: [],
+      delete: [],
+    };
+    expect(chunkOsmChange(input, capabilities)).toStrictEqual([
+      {
+        create: createMockFeatures("node", 6, "create"),
+        modify: [],
+        delete: [],
+      },
+      {
+        create: createMockFeatures("node", 6, "create"),
+        modify: [],
+        delete: [],
+      },
+    ]);
+  });
+
   it("exposes the default limit to consumers", () => {
     expect(chunkOsmChange.DEFAULT_LIMIT).toBeTypeOf("number");
   });

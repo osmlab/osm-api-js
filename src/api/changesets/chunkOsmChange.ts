@@ -88,7 +88,7 @@ export function chunkOsmChange(
     }
   }
 
-  return chunks.reverse();
+  return chunks.filter(getOsmChangeSize).reverse();
 }
 
 chunkOsmChange.DEFAULT_LIMIT = 10_000;
