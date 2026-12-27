@@ -50,8 +50,3 @@ jobs:
           npm test
         env:
           FORCE_COLOR: 1
-
-      # - name: 📈 Coveralls
-      #   uses: coverallsapp/github-action@1.1.3
-      #   with:
-      #     github-token: ${{ secrets.github_token }}
