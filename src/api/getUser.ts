@@ -61,7 +61,7 @@ export async function getOwnUserBlocks(
   options?: FetchOptions
 ): Promise<OsmUserBlock[]> {
   const raw = await osmFetch<{ user_blocks: OsmUserBlock[] }>(
-    "/0.6/user/blocks/active",
+    "/0.6/user/blocks/active.json",
     undefined,
     options
   );
