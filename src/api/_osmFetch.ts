@@ -45,6 +45,17 @@ export async function osmFetch<T>(
 
   const contentType = response.headers.get("Content-Type");
 
+  if (!response.ok) {
+    // some errors send an entire HTML page which is rather unhelpful, so skip those
+    let body = contentType?.startsWith("text/html")
+      ? ""
+      : await response.text();
+
+    body ||= `HTTP ${response.status} ${response.statusText}`.trim();
+
+    throw new Error(`OSM API: ${body}`, { cause: response.status });
+  }
+
   if (contentType?.startsWith("application/xml")) {
     const xml = await response.text();
     const json = await xmlParser.parse(xml);
@@ -55,13 +66,7 @@ export async function osmFetch<T>(
     return response.json();
   }
 
-  if (response.ok) {
-    // some other content type, but not an error
-    // (e.g. plaintext when creating a changeset)
-    return (await response.text()) as unknown as T;
-  }
-
-  const error = new Error(`OSM API: ${await response.text()}`);
-  error.cause = response.status;
-  throw error;
+  // some other content type, but not an error
+  // (e.g. plaintext when creating a changeset)
+  return (await response.text()) as unknown as T;
 }
