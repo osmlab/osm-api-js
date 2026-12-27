@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.1.0](https://github.com/osmlab/osm-api-js/compare/osm-api-v4.0.1...osm-api-v4.1.0) (2026-12-27)
+
+
+### Features
+
+* add `getPreference` (singular) ([38d3da2](https://github.com/osmlab/osm-api-js/commit/38d3da2211d283e899a571c9b91d0554b7cfd8dd))
+* add showRedactions to `getChangesetDiff` ([38d3da2](https://github.com/osmlab/osm-api-js/commit/38d3da2211d283e899a571c9b91d0554b7cfd8dd))
+* add various new attributes to various APIs ([38d3da2](https://github.com/osmlab/osm-api-js/commit/38d3da2211d283e899a571c9b91d0554b7cfd8dd))
+* **uploadChangeset:** optionally handle merge conflicts, if you provide callback functions for `onAutomaticConflict` and `onManualConflict` ([38d3da2](https://github.com/osmlab/osm-api-js/commit/38d3da2211d283e899a571c9b91d0554b7cfd8dd))
+
+
+### Bug Fixes
+
+* `getOwnUserBlocks` not working ([38d3da2](https://github.com/osmlab/osm-api-js/commit/38d3da2211d283e899a571c9b91d0554b7cfd8dd))
+* **deps:** update fast-xml-parser to 4.5.7 ([#37](https://github.com/osmlab/osm-api-js/issues/37)) ([96bf920](https://github.com/osmlab/osm-api-js/commit/96bf9205ad720cc53cbe2ac1aeac9d405ffbce95))
+* migrate to release-please ([d3eacbb](https://github.com/osmlab/osm-api-js/commit/d3eacbb0a7d342e35a66b92aaa25f3db5334fd6f))
+* proper error handling for JSON APIs ([38d3da2](https://github.com/osmlab/osm-api-js/commit/38d3da2211d283e899a571c9b91d0554b7cfd8dd))
+* **uploadChangeset:** avoid an empty changeset upload when the final chunk is full ([38d3da2](https://github.com/osmlab/osm-api-js/commit/38d3da2211d283e899a571c9b91d0554b7cfd8dd))
+
 ## 4.0.1 (2026-10-06)
 
 - [authReady] automatically delete OAuth params from the URL when login `mode=redirect`
