@@ -21,8 +21,7 @@
   "scripts": {
     "build": "rm -rf dist && tsc --emitDeclarationOnly && rm -rf dist/__tests__ && browserify -s OSM src/index.ts -p tsify > dist/index.js && uglifyjs dist/index.js > dist/index.min.js",
     "lint": "eslint .",
-    "test": "vitest",
-    "trypublish": "npm publish --provenance || true"
+    "test": "vitest"
   },
   "engines": {
     "node": ">=18"

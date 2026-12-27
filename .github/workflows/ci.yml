@@ -8,13 +8,10 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      id-token: write
 
     strategy:
       matrix:
@@ -22,7 +19,7 @@ jobs:
           - { v: 18 }
           - { v: 20 }
           - { v: 22 }
-          - { v: 24, isLatest: yes }
+          - { v: 24 }
 
     steps:
       - name: ⏬ Checkout code
@@ -32,6 +29,9 @@ jobs:
         uses: actions/setup-node@v2
         with:
           node-version: ${{ matrix.node-version.v }}
+
+      - name: 📝 Enforce conventional commits
+        uses: webiny/action-conventional-commits@7f91b1595ca1951cdb671ddc9f07a49081ec5b69
 
       - name: ⏬ Install
         run: |
@@ -55,7 +55,3 @@ jobs:
       #   uses: coverallsapp/github-action@1.1.3
       #   with:
       #     github-token: ${{ secrets.github_token }}
-
-      - name: 📦 Publish
-        uses: k-yle/npm-publish@v1
-        if: ${{ matrix.node-version.isLatest }}
