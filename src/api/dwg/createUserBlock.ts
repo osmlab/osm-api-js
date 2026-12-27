@@ -7,7 +7,8 @@ export async function createUserBlock(
     user: number;
     reason: string;
     period: number;
-    needs_view: boolean;
+    /** false is not allowed, only `true | undefined` */
+    needs_view?: true;
   },
   options?: FetchOptions
 ): Promise<OsmUserBlock> {

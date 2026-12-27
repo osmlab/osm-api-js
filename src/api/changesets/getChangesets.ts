@@ -14,6 +14,9 @@ export type ListChangesetOptions = {
   /** Find changesets by the user. You cannot supply both `user` and `display_name` */
   display_name?: string;
   /**
+   * This filter uses the _closed time_, not the _created time_. If you want
+   * the _created time_, use `to` and `from` instead.
+   *
    * You can either:
    *  - specify a single ISO Date, to find changesets closed after that date
    *  - or, specify a date range to find changesets that were closed after
@@ -21,8 +24,27 @@ export type ListChangesetOptions = {
    *    were open at some time during the given time range `start` to `end`.
    */
   time?: string | [start: string, end: string];
+  /**
+   * This filter uses the _created time_, not the _closed time_. If you want
+   * the _closed time_, use `time` instead.
+   *
+   * ISO Date. only includes changesets that were created after this date.
+   */
+  from?: string;
+  /**
+   * This filter uses the _created time_, not the _closed time_. If you want
+   * the _closed time_, use `time` instead.
+   *
+   * ISO Date. only includes changesets that were created before this date.
+   */
+  to?: string;
   /** Finds changesets with the specified ids */
   changesets?: number[];
+  /**
+   * This uses the _created time_, not the _closed time_.
+   * @default "newest"
+   */
+  order?: "newest" | "oldest";
 };
 
 /**
@@ -43,7 +65,7 @@ export async function listChangesets(
   const raw = await osmFetch<{ changesets: Changeset[] }>(
     "/0.6/changesets.json",
     {
-      ...(only && { [only]: true }),
+      ...(only && { [only === "opened" ? "open" : "closed"]: true }),
       ...otherQueries,
     },
     options

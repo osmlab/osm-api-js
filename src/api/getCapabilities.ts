@@ -1,6 +1,6 @@
 import { type FetchOptions, osmFetch } from "./_osmFetch";
 
-export type ApiStatus = "online" | "offline";
+export type ApiStatus = "online" | "readonly" | "offline";
 
 export type ApiCapabilities = {
   version: string;

@@ -5,6 +5,7 @@ export type OsmUser = {
   display_name: string;
   account_created: Date;
   description: string;
+  company?: string;
   social_links?: { url: string; platform: string }[];
   contributor_terms: { agreed: boolean; pd: boolean };
   /** may be undefined if the user has no profile photo */
@@ -16,12 +17,15 @@ export type OsmUser = {
 };
 
 export type OsmOwnUser = OsmUser & {
-  home: { lat: number; lon: number; zoom: number };
+  home: { lat: number; lon: number; /** @deprecated */ zoom: 3 };
   languages: string[];
   messages: {
     received: { count: number; unread: number };
     sent: { count: number };
   };
+  notifications: { unread: number };
+  /** only included if you have the `read_email` scope */
+  email?: string;
 };
 
 export interface OsmUserBlock {

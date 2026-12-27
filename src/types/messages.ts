@@ -7,7 +7,8 @@ export interface OsmMessage {
   title: string;
   /** ISO Date */
   sent_on: string;
-  message_read: boolean;
+  /** only exists for inbound messages */
+  message_read?: boolean;
   deleted: boolean;
   body_format: "text" | "markdown" | "html";
   body: string;

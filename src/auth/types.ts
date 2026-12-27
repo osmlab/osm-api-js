@@ -5,9 +5,14 @@ export type OsmOAuth2Scopes =
   | "write_prefs"
   | "write_diary"
   | "write_api"
+  | "write_changeset_comments"
+  | "write_blocks"
   | "write_redactions"
   | "read_gpx"
   | "write_gpx"
+  | "openid"
+  | "read_email" // privileged scope
+  | "skip_authorization" // privileged scope
   | "write_notes";
 
 export type LoginOptions = {
