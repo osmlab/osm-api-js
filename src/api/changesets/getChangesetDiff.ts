@@ -6,11 +6,15 @@ import { parseOsmChangeJson } from "./_parseOsmChangeXml";
 /** gets the osmChange file for a changeset */
 export async function getChangesetDiff(
   id: number,
-  options?: FetchOptions
+  options?: FetchOptions,
+  parameters?: {
+    /** DWG only */
+    showRedactions?: boolean;
+  }
 ): Promise<OsmChange> {
   const raw = await osmFetch<RawOsmChange>(
     `/0.6/changeset/${id}/download`,
-    undefined,
+    parameters?.showRedactions ? { show_redactions: true } : undefined,
     options
   );
 
