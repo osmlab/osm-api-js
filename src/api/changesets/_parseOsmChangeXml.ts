@@ -11,7 +11,7 @@ import type {
   RawOsmChangeCategory,
   RawXmlTags,
 } from "../_rawResponse";
-import { xmlParser } from "../_xml";
+import { osmChangeParser } from "../_xml";
 
 function parseTags(feat: RawXmlTags | undefined): Tags | undefined {
   if (!feat?.tag) return undefined;
@@ -87,6 +87,6 @@ export function parseOsmChangeJson(raw: RawOsmChange) {
 export function parseOsmChangeXml(
   xml: string
 ): OsmChange & { changeset?: Tags } {
-  const raw = xmlParser.parse(xml);
+  const raw = osmChangeParser.parse(xml);
   return parseOsmChangeJson(raw);
 }

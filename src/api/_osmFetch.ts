@@ -20,7 +20,8 @@ export async function osmFetch<T>(
   path: string,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   qsObject: Record<string, any> | undefined,
-  fetchOptions: RequestInit | undefined
+  fetchOptions: RequestInit | undefined,
+  xmlResponseParser = xmlParser
 ): Promise<T> {
   const { apiUrl, authHeader, basicAuth, userAgent } = getConfig();
 
@@ -58,7 +59,7 @@ export async function osmFetch<T>(
 
   if (contentType?.startsWith("application/xml")) {
     const xml = await response.text();
-    const json = await xmlParser.parse(xml);
+    const json = await xmlResponseParser.parse(xml);
     return json as T;
   }
 

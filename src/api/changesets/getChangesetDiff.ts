@@ -1,6 +1,7 @@
 import type { OsmChange } from "../../types";
 import { type FetchOptions, osmFetch } from "../_osmFetch";
 import type { RawOsmChange } from "../_rawResponse";
+import { osmChangeParser } from "../_xml";
 import { parseOsmChangeJson } from "./_parseOsmChangeXml";
 
 /** gets the osmChange file for a changeset */
@@ -15,7 +16,8 @@ export async function getChangesetDiff(
   const raw = await osmFetch<RawOsmChange>(
     `/0.6/changeset/${id}/download`,
     parameters?.showRedactions ? { show_redactions: true } : undefined,
-    options
+    options,
+    osmChangeParser
   );
 
   return parseOsmChangeJson(raw);
