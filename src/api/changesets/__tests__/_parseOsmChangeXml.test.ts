@@ -61,6 +61,48 @@ describe("_parseOsmChangeXml", () => {
     }
   });
 
+  it("decodes repeated quoted user names in large changesets", () => {
+    const nickname = "Scout";
+    const user = `Sam &quot;${nickname}&quot; Lee`;
+    const nodes = Array.from(
+      { length: 10000 },
+      (_, index) =>
+        `<node id="${index + 1}" version="2" lat="1" lon="2" user="  ${user}  "/>`
+    );
+    const xml = `<osmChange><modify>${nodes.join("")}</modify></osmChange>`;
+
+    const { modify } = parseOsmChangeXml(xml);
+    expect(modify.map((node) => node.user)).toStrictEqual(
+      nodes.map(() => `Sam "${nickname}" Lee`)
+    );
+  });
+
+  it("round-trips apostrophes and literal references in member roles", () => {
+    const members = Array.from({ length: 1001 }, (_, index) => ({
+      type: "node" as const,
+      ref: index + 1,
+      role: "driver's &#10;\n",
+    }));
+    const xml = createOsmChangeXml(123, {
+      create: [],
+      modify: [
+        {
+          type: "relation",
+          id: 42,
+          version: 1,
+          changeset: 123,
+          timestamp: "",
+          uid: 0,
+          user: "",
+          members,
+        },
+      ],
+      delete: [],
+    });
+
+    expect(parseOsmChangeXml(xml).modify[0]).toMatchObject({ members });
+  });
+
   it("keeps typed text and CDATA whitespace in other XML responses", () => {
     const xml = `<response>
       <count> 42 </count>

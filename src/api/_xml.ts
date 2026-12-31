@@ -51,23 +51,21 @@ export const osmChangeParser = new XMLParser({
   trimValues: false,
   tagValueProcessor: (_name, value) => value.trim(),
   processEntities: {
-    tagFilter: (name) => name !== "tag",
-    // Object options in fast-xml-parser 4.5.7 have higher limits than true.
+    // Keep declaration limits active, but decode attributes ourselves so
+    // ordinary escapes like &quot; don't count toward the expansion limit.
+    allowedTags: [],
     maxExpansionDepth: 10,
     maxTotalExpansions: 1000,
   },
-  attributeValueProcessor(name, value, path) {
-    if (!path.endsWith(".tag")) {
-      return options.attributeValueProcessor(name, value.trim());
-    }
-
+  attributeValueProcessor(_name, value, path) {
     // Normalize raw whitespace before expanding references once (XML 1.0
     // §§3.3.3, 4.1). In particular, &amp;#10; must stay literal &#10;.
-    return value
-      .replaceAll(/[\t\n\r]/g, " ")
-      .replaceAll(
-        /&(amp|apos|gt|lt|quot|#\d+|#x[\dA-Fa-f]+);/g,
-        decodeReference
-      );
+    const normalized = path.endsWith(".tag")
+      ? value.replaceAll(/[\t\n\r]/g, " ")
+      : value.trim();
+    return normalized.replaceAll(
+      /&(amp|apos|gt|lt|quot|#\d+|#x[\dA-Fa-f]+);/g,
+      decodeReference
+    );
   },
 });
